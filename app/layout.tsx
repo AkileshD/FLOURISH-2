@@ -1,15 +1,11 @@
 import type React from "react"
-import { Inter, Nunito } from "next/font/google"
+import { IBM_Plex_Mono } from "next/font/google"
 import "./globals.css"
 
-const inter = Inter({
+const ibmPlexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
-})
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
 })
 
 export default function RootLayout({
@@ -18,8 +14,13 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${nunito.variable}`}>
-      <body className="font-sans bg-stone-50 text-stone-800 antialiased">{children}</body>
+    <html lang="en" className={ibmPlexMono.variable}>
+      <body 
+        className="bg-stone-50 text-stone-800 antialiased" 
+        style={{ fontFamily: 'IBM Plex Mono, Space Grotesk, ui-monospace, ui-sans-serif' }}
+      >
+        {children}
+      </body>
     </html>
   )
 }

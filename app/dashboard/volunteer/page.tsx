@@ -1,113 +1,166 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Shield, MessageCircle, Flag, Users, Eye, AlertTriangle } from "lucide-react"
 import Link from "next/link"
+import RetroNavigation from "../../../components/RetroNavigation"
 
 export default function VolunteerDashboard() {
   return (
-    <div className="min-h-screen bg-stone-50 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-stone-50">
+      <RetroNavigation />
+      <main className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-serif font-bold text-stone-800 mb-2">Volunteer Moderator Dashboard</h1>
-          <p className="text-stone-600">SKCT Community Forum - Student Moderator Panel</p>
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6 mb-8">
+          <h1 className="text-2xl font-mono text-stone-800 mb-3" style={{ letterSpacing: '-0.02em' }}>
+            volunteer dashboard
+          </h1>
+          <div className="w-16 h-px bg-stone-300 mb-4"></div>
+          <p className="font-mono text-sm text-stone-600 leading-relaxed">
+            support fellow students through peer assistance
+          </p>
         </div>
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card className="border-purple-200 bg-purple-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-purple-600 font-medium">Posts Moderated</p>
-                  <p className="text-2xl font-bold text-purple-800">18</p>
-                </div>
-                <Shield className="w-8 h-8 text-purple-600" />
+        {/* Active Tasks */}
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6 mb-8">
+          <h3 className="font-mono text-sm font-semibold text-stone-800 mb-4">
+            → active tasks
+          </h3>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">peer support session</div>
+                <div className="font-mono text-xs text-stone-600">today 15:00 - 16:00 in wellness center</div>
               </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-orange-200 bg-orange-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-orange-600 font-medium">Reports Pending</p>
-                  <p className="text-2xl font-bold text-orange-800">5</p>
-                </div>
-                <Flag className="w-8 h-8 text-orange-600" />
+              <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                details
+              </button>
+            </div>
+            
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">forum monitoring</div>
+                <div className="font-mono text-xs text-stone-600">review 3 new posts requiring peer support</div>
               </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-teal-200 bg-teal-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-teal-600 font-medium">Active Threads</p>
-                  <p className="text-2xl font-bold text-teal-800">34</p>
-                </div>
-                <MessageCircle className="w-8 h-8 text-teal-600" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-emerald-200 bg-emerald-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-emerald-600 font-medium">Community Members</p>
-                  <p className="text-2xl font-bold text-emerald-800">287</p>
-                </div>
-                <Users className="w-8 h-8 text-emerald-600" />
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Main Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Eye className="w-5 h-5 text-purple-600" />
-                Review Reports
-              </CardTitle>
-              <CardDescription>Review flagged posts and comments from the community</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-purple-600 hover:bg-purple-700">Review Queue</Button>
-            </CardContent>
-          </Card>
-
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-teal-600" />
-                Moderate Forum
-              </CardTitle>
-              <CardDescription>Monitor and moderate SKCT community discussions</CardDescription>
-            </CardHeader>
-            <CardContent>
               <Link href="/forum">
-                <Button className="w-full bg-teal-600 hover:bg-teal-700">Go to Forum</Button>
+                <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                  review
+                </button>
               </Link>
-            </CardContent>
-          </Card>
+            </div>
 
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <AlertTriangle className="w-5 h-5 text-orange-600" />
-                Urgent Issues
-              </CardTitle>
-              <CardDescription>Handle urgent community issues requiring immediate attention</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-orange-600 hover:bg-orange-700">View Urgent</Button>
-            </CardContent>
-          </Card>
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">wellness workshop prep</div>
+                <div className="font-mono text-xs text-stone-600">prepare materials for stress management workshop</div>
+              </div>
+              <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                prep
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
+
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-blue-700 text-lg">🤝</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                peer support
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              connect with students needing peer assistance
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              view requests →
+            </button>
+          </div>
+
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-emerald-700 text-lg">📚</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                wellness workshops
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              facilitate group sessions and workshops
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              schedule →
+            </button>
+          </div>
+
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-amber-700 text-lg">@</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                community engagement
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              monitor forum and provide peer responses
+            </p>
+            <Link href="/forum">
+              <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                engage →
+              </button>
+            </Link>
+          </div>
+
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-stone-700 text-lg">📋</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                training resources
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              access volunteer training materials and guidelines
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              learn →
+            </button>
+          </div>
+        </div>
+
+        {/* Volunteer Stats */}
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+          <h3 className="font-mono text-sm font-semibold text-stone-800 mb-4">
+            → your volunteer impact
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">18</div>
+              <div className="font-mono text-xs text-stone-600">students helped</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">5</div>
+              <div className="font-mono text-xs text-stone-600">workshops facilitated</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">32</div>
+              <div className="font-mono text-xs text-stone-600">volunteer hours</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">12</div>
+              <div className="font-mono text-xs text-stone-600">forum responses</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Recognition */}
+        <div className="mt-8 bg-white border border-stone-200 border-dashed rounded-sm p-6">
+          <div className="flex items-start gap-3">
+            <span className="font-mono text-yellow-600 text-lg">⭐</span>
+            <div>
+              <h3 className="font-mono text-sm font-semibold text-stone-800 mb-2">recognition</h3>
+              <p className="font-mono text-xs text-stone-600 leading-relaxed">
+                thank you for your dedication to supporting fellow students. your 
+                volunteer work makes a real difference in the skct community.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   )
 }

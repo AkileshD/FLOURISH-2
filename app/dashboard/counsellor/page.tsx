@@ -1,110 +1,150 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Calendar, Users, FileText, TrendingUp, AlertCircle } from "lucide-react"
+import Link from "next/link"
+import RetroNavigation from "../../../components/RetroNavigation"
 
 export default function CounsellorDashboard() {
   return (
-    <div className="min-h-screen bg-stone-50 p-6">
-      <div className="max-w-6xl mx-auto">
+    <div className="min-h-screen bg-stone-50">
+      <RetroNavigation />
+      <main className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-serif font-bold text-stone-800 mb-2">Counsellor Dashboard</h1>
-          <p className="text-stone-600">Sri Krishna College of Technology - Student Wellness Management</p>
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6 mb-8">
+          <h1 className="text-2xl font-mono text-stone-800 mb-3" style={{ letterSpacing: '-0.02em' }}>
+            counsellor dashboard
+          </h1>
+          <div className="w-16 h-px bg-stone-300 mb-4"></div>
+          <p className="font-mono text-sm text-stone-600 leading-relaxed">
+            manage appointments and support skct students
+          </p>
         </div>
 
-        {/* Quick Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <Card className="border-blue-200 bg-blue-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-blue-600 font-medium">Today's Sessions</p>
-                  <p className="text-2xl font-bold text-blue-800">6</p>
-                </div>
-                <Calendar className="w-8 h-8 text-blue-600" />
+        {/* Today's Schedule */}
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6 mb-8">
+          <h3 className="font-mono text-sm font-semibold text-stone-800 mb-4">
+            → today's appointments
+          </h3>
+          <div className="space-y-4">
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">09:00 - 10:00</div>
+                <div className="font-mono text-xs text-stone-600">student consultation (room 101)</div>
               </div>
-            </CardContent>
-          </Card>
+              <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                notes
+              </button>
+            </div>
+            
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">11:00 - 12:00</div>
+                <div className="font-mono text-xs text-stone-600">group therapy session (room 102)</div>
+              </div>
+              <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                notes
+              </button>
+            </div>
 
-          <Card className="border-emerald-200 bg-emerald-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-emerald-600 font-medium">Active Students</p>
-                  <p className="text-2xl font-bold text-emerald-800">42</p>
-                </div>
-                <Users className="w-8 h-8 text-emerald-600" />
+            <div className="flex items-center justify-between p-3 bg-stone-50 border border-stone-200 border-dashed rounded-sm">
+              <div>
+                <div className="font-mono text-xs font-semibold text-stone-800">14:00 - 15:00</div>
+                <div className="font-mono text-xs text-stone-600">virtual session</div>
               </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-amber-200 bg-amber-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-amber-600 font-medium">Pending Reports</p>
-                  <p className="text-2xl font-bold text-amber-800">8</p>
-                </div>
-                <FileText className="w-8 h-8 text-amber-600" />
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-rose-200 bg-rose-50">
-            <CardContent className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-sm text-rose-600 font-medium">Urgent Cases</p>
-                  <p className="text-2xl font-bold text-rose-800">2</p>
-                </div>
-                <AlertCircle className="w-8 h-8 text-rose-600" />
-              </div>
-            </CardContent>
-          </Card>
+              <button className="px-3 py-1 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                join
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Main Actions */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-blue-600" />
-                Manage Schedule
-              </CardTitle>
-              <CardDescription>View and manage your counseling appointments</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-blue-600 hover:bg-blue-700">View Schedule</Button>
-            </CardContent>
-          </Card>
+        {/* Quick Actions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-blue-700 text-lg">📋</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                student assessments
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              review recent phq-9 and ghq-9 assessment results
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              view results →
+            </button>
+          </div>
 
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-emerald-600" />
-                Student Records
-              </CardTitle>
-              <CardDescription>Access student wellness records and progress</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-emerald-600 hover:bg-emerald-700">View Records</Button>
-            </CardContent>
-          </Card>
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-emerald-700 text-lg">📅</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                manage schedule
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              update availability and appointment slots
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              edit schedule →
+            </button>
+          </div>
 
-          <Card className="hover:shadow-lg transition-shadow">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-teal-600" />
-                Analytics
-              </CardTitle>
-              <CardDescription>View campus wellness trends and insights</CardDescription>
-            </CardHeader>
-            <CardContent>
-              <Button className="w-full bg-teal-600 hover:bg-teal-700">View Analytics</Button>
-            </CardContent>
-          </Card>
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-amber-700 text-lg">@</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                forum moderation
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              monitor community discussions and provide guidance
+            </p>
+            <Link href="/forum">
+              <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+                moderate →
+              </button>
+            </Link>
+          </div>
+
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+            <div className="flex items-center gap-3 mb-3">
+              <span className="font-mono text-stone-700 text-lg">📊</span>
+              <h3 className="font-mono text-sm font-semibold text-stone-800">
+                analytics
+              </h3>
+            </div>
+            <p className="font-mono text-xs text-stone-600 leading-relaxed mb-4">
+              view wellness trends and student progress data
+            </p>
+            <button className="px-4 py-2 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700">
+              view data →
+            </button>
+          </div>
         </div>
-      </div>
+
+        {/* Statistics */}
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6">
+          <h3 className="font-mono text-sm font-semibold text-stone-800 mb-4">
+            → this week's overview
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">23</div>
+              <div className="font-mono text-xs text-stone-600">sessions completed</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">8</div>
+              <div className="font-mono text-xs text-stone-600">new students</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">15</div>
+              <div className="font-mono text-xs text-stone-600">assessments reviewed</div>
+            </div>
+            <div className="text-center">
+              <div className="font-mono text-2xl font-bold text-stone-800 mb-1">3</div>
+              <div className="font-mono text-xs text-stone-600">forum responses</div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
   )
 }

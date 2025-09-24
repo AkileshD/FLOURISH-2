@@ -3,10 +3,7 @@
 import type React from "react"
 
 import { useState, useRef, useEffect } from "react"
-import Sidebar from "@/components/sidebar"
-import { Send, Bot, User, RefreshCw, Heart, Phone, MessageCircle } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import RetroNavigation from "@/components/RetroNavigation"
 import Link from "next/link"
 
 interface Message {
@@ -30,18 +27,18 @@ const initialMessages: Message[] = [
 // Quick action buttons for common mental health needs
 const quickActions = [
   {
-    icon: <Heart className="w-4 h-4" />,
-    text: "I'm feeling overwhelmed",
+    symbol: "?",
+    text: "feeling overwhelmed",
     message: "I'm feeling really overwhelmed with everything right now. Can you help me with some coping strategies?"
   },
   {
-    icon: <MessageCircle className="w-4 h-4" />,
-    text: "Need someone to talk to",
+    symbol: "\"",
+    text: "need someone to talk to",
     message: "I need someone to talk to about what I'm going through. I'm not sure where to start."
   },
   {
-    icon: <Phone className="w-4 h-4" />,
-    text: "Connect with counselor",
+    symbol: "@",
+    text: "connect with counselor",
     message: "I think I need to speak with a professional counselor. Can you help me connect with SKCT counseling services?"
   }
 ]
@@ -136,62 +133,64 @@ export default function ChatbotPage() {
   }
 
   return (
-    <div className="flex">
-      <Sidebar />
-      <main className="flex-1 flex flex-col h-screen">
+    <div className="min-h-screen bg-stone-50">
+      <RetroNavigation />
+      <main className="max-w-4xl mx-auto px-4 py-8">
         {/* Header */}
-        <div className="bg-white border-b border-stone-200 p-6">
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-6 mb-6">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-xl flex items-center justify-center">
-                <span className="text-xl">🍪</span>
+              <div className="w-12 h-12 bg-emerald-50 border border-emerald-200 border-dashed rounded-sm flex items-center justify-center">
+                <span className="font-mono text-emerald-700 text-lg">∞</span>
               </div>
               <div>
-                <h1 className="text-2xl font-serif font-bold text-stone-800">Cookie</h1>
-                <p className="text-stone-600">Your AI mental health companion • Powered by Gemini AI</p>
+                <h1 className="text-xl font-mono text-stone-800" style={{ letterSpacing: '-0.02em' }}>
+                  cookie ai assistant
+                </h1>
+                <p className="text-stone-600 font-mono text-xs">
+                  your 24/7 companion for mental wellness at skct
+                </p>
               </div>
             </div>
-            <Button
+            <button
               onClick={handleNewConversation}
-              variant="outline"
-              className="flex items-center gap-2 bg-transparent"
+              className="px-3 py-2 font-mono text-xs bg-stone-100 border border-stone-200 rounded-sm hover:bg-stone-200 transition-colors"
             >
-              <RefreshCw className="w-4 h-4" />
-              New Conversation
-            </Button>
+              new chat
+            </button>
           </div>
         </div>
 
         {/* Chat Messages */}
-        <div className="flex-1 overflow-y-auto bg-stone-50 p-6">
-          <div className="max-w-4xl mx-auto space-y-6">
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm min-h-96 max-h-96 overflow-y-auto p-4 mb-6">
+          <div className="space-y-4">
             {messages.map((message) => (
               <div
                 key={message.id}
-                className={`flex gap-4 ${message.sender === "user" ? "justify-end" : "justify-start"}`}
+                className={`flex gap-3 ${message.sender === "user" ? "justify-end" : "justify-start"}`}
               >
                 {message.sender === "bot" && (
-                  <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
-                    <span className="text-lg">🍪</span>
+                  <div className="w-8 h-8 bg-emerald-50 border border-emerald-200 border-dashed rounded-sm flex items-center justify-center flex-shrink-0">
+                    <span className="font-mono text-emerald-700 text-sm">∞</span>
                   </div>
                 )}
 
                 <div
-                  className={`max-w-2xl p-4 rounded-2xl ${
+                  className={`max-w-lg p-3 border border-dotted rounded-sm ${
                     message.sender === "user"
-                      ? "bg-teal-600 text-white ml-12"
-                      : "bg-white border border-stone-200 text-stone-800 mr-12"
+                      ? "bg-stone-100 border-stone-300 text-stone-800"
+                      : "bg-stone-50 border-stone-200 text-stone-700"
                   }`}
                 >
-                  <p className="leading-relaxed">{message.content}</p>
-                  <p className={`text-xs mt-2 ${message.sender === "user" ? "text-teal-100" : "text-stone-500"}`}>
+                  <p className="font-mono text-xs leading-relaxed">{message.content}</p>
+                  <p className={`font-mono text-xs mt-2 ${message.sender === "user" ? "text-stone-500" : "text-stone-400"}`}>
                     {message.timestamp.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                   </p>
                 </div>
 
                 {message.sender === "user" && (
-                  <div className="w-10 h-10 bg-stone-300 rounded-full flex items-center justify-center flex-shrink-0">
-                    <User className="w-5 h-5 text-stone-600" />
+                  <div className="w-8 h-8 bg-stone-100 border border-stone-200 border-dashed rounded-sm flex items-center justify-center flex-shrink-0">
+                    <span className="font-mono text-stone-600 text-sm">u</span>
                   </div>
                 )}
               </div>
@@ -199,50 +198,25 @@ export default function ChatbotPage() {
 
             {/* Typing Indicator */}
             {isTyping && (
-              <div className="flex gap-4 justify-start">
-                <div className="w-10 h-10 bg-gradient-to-br from-teal-400 to-emerald-500 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-lg">🍪</span>
+              <div className="flex gap-3 justify-start">
+                <div className="w-8 h-8 bg-emerald-50 border border-emerald-200 border-dashed rounded-sm flex items-center justify-center flex-shrink-0">
+                  <span className="font-mono text-emerald-700 text-sm">∞</span>
                 </div>
-                <div className="bg-white border border-stone-200 p-4 rounded-2xl mr-12">
+                <div className="bg-stone-50 border border-stone-200 border-dotted p-3 rounded-sm">
                   <div className="flex items-center gap-2">
                     <div className="flex gap-1">
-                      <div className="w-2 h-2 bg-stone-400 rounded-full animate-bounce"></div>
+                      <div className="w-1 h-1 bg-stone-400 rounded-full animate-bounce"></div>
                       <div
-                        className="w-2 h-2 bg-stone-400 rounded-full animate-bounce"
+                        className="w-1 h-1 bg-stone-400 rounded-full animate-bounce"
                         style={{ animationDelay: "0.1s" }}
                       ></div>
                       <div
-                        className="w-2 h-2 bg-stone-400 rounded-full animate-bounce"
+                        className="w-1 h-1 bg-stone-400 rounded-full animate-bounce"
                         style={{ animationDelay: "0.2s" }}
                       ></div>
                     </div>
-                    <span className="text-sm text-stone-500">Cookie is thinking...</span>
+                    <span className="font-mono text-xs text-stone-500">thinking...</span>
                   </div>
-                </div>
-              </div>
-            )}
-
-            {/* Quick Action Buttons - Show only when no messages except initial */}
-            {messages.length === 1 && !isTyping && (
-              <div className="space-y-4">
-                <p className="text-center text-stone-600 font-medium">Quick ways I can help:</p>
-                <div className="flex flex-wrap gap-3 justify-center">
-                  {quickActions.map((action, index) => (
-                    <Button
-                      key={index}
-                      variant="outline"
-                      onClick={() => handleQuickAction(action)}
-                      className="flex items-center gap-2 bg-white hover:bg-teal-50 border-teal-200 text-teal-700 hover:text-teal-800"
-                    >
-                      {action.icon}
-                      {action.text}
-                    </Button>
-                  ))}
-                </div>
-                <div className="text-center">
-                  <Link href="/counselors" className="text-teal-600 hover:text-teal-700 text-sm underline">
-                    Or browse SKCT counselors directly
-                  </Link>
                 </div>
               </div>
             )}
@@ -251,36 +225,58 @@ export default function ChatbotPage() {
           </div>
         </div>
 
-        {/* Input Area */}
-        <div className="bg-white border-t border-stone-200 p-6">
-          <div className="max-w-4xl mx-auto">
-            <form onSubmit={handleFormSubmit} className="flex gap-4">
-              <Input
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                placeholder="Share what's on your mind... I'm here to listen and help."
-                className="flex-1 rounded-xl border-stone-300 py-3 px-4 text-base"
-                disabled={isTyping}
-              />
-              <Button
-                type="submit"
-                disabled={!inputValue.trim() || isTyping}
-                className="bg-teal-600 hover:bg-teal-700 px-6 py-3 rounded-xl"
-              >
-                <Send className="w-5 h-5" />
-              </Button>
-            </form>
+        {/* Quick Action Buttons - Show only when no messages except initial */}
+        {messages.length === 1 && !isTyping && (
+          <div className="bg-white border border-stone-200 border-dashed rounded-sm p-4 mb-6">
+            <p className="text-center text-stone-600 font-mono text-xs mb-4">quick ways i can help:</p>
+            <div className="flex flex-wrap gap-3 justify-center mb-4">
+              {quickActions.map((action, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleQuickAction(action)}
+                  className="flex items-center gap-2 px-3 py-2 bg-stone-50 border border-stone-200 border-dotted rounded-sm hover:bg-white transition-colors"
+                >
+                  <span className="font-mono text-stone-600">{action.symbol}</span>
+                  <span className="font-mono text-xs text-stone-700">{action.text}</span>
+                </button>
+              ))}
+            </div>
+            <div className="text-center">
+              <Link href="/counselors" className="font-mono text-xs text-stone-600 hover:text-stone-800 underline decoration-dotted underline-offset-2 transition-colors">
+                or browse skct counselors directly →
+              </Link>
+            </div>
+          </div>
+        )}
 
-            {/* Disclaimer and Emergency Contacts */}
-            <div className="space-y-2">
-              <p className="text-xs text-stone-500 text-center">
-                Cookie provides AI-powered mental health support. For urgent concerns, please contact professional services immediately.
-              </p>
-              <div className="flex justify-center gap-4 text-xs">
-                <span className="text-red-600 font-medium">Emergency: 112</span>
-                <span className="text-teal-600 font-medium">SKCT Counseling: Available 24/7</span>
-                <span className="text-blue-600 font-medium">Crisis Line: 022 2754 6669</span>
-              </div>
+        {/* Input Area */}
+        <div className="bg-white border border-stone-200 border-dashed rounded-sm p-4">
+          <form onSubmit={handleFormSubmit} className="flex gap-3 mb-4">
+            <input
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="share what's on your mind..."
+              className="flex-1 p-3 font-mono text-xs bg-stone-50 border border-stone-200 border-dotted rounded-sm focus:outline-none focus:ring-1 focus:ring-stone-400"
+              disabled={isTyping}
+            />
+            <button
+              type="submit"
+              disabled={!inputValue.trim() || isTyping}
+              className="px-4 py-3 font-mono text-xs bg-stone-800 text-white rounded-sm hover:bg-stone-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              send →
+            </button>
+          </form>
+
+          {/* Disclaimer and Emergency Contacts */}
+          <div className="space-y-2">
+            <p className="font-mono text-xs text-stone-500 text-center">
+              cookie provides ai-powered support. for urgent concerns, contact professional services immediately.
+            </p>
+            <div className="flex justify-center gap-4 font-mono text-xs">
+              <span className="text-red-600">emergency: 112</span>
+              <span className="text-emerald-600">skct counseling: 24/7</span>
+              <span className="text-blue-600">crisis line: 022 2754 6669</span>
             </div>
           </div>
         </div>
